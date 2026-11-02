@@ -15,12 +15,12 @@
 
 set -u
 
-PROJECT_DIR="$HOME/Documents/RobotDesignProject"
-LEOSIM_WS="$PROJECT_DIR/leosim_ws"
-ROS2_WS="$PROJECT_DIR/ros2_ws"
-LIDAR_DIR="$PROJECT_DIR/leo_lidar_test"
+REPO_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+LEOSIM_WS="${LEOSIM_WS:-$REPO_DIR/../leosim_ws}"
+ROS2_WS="${ROS2_WS:-$REPO_DIR/../ros2_ws}"
+LIDAR_DIR="$REPO_DIR/simulation"
 WORLD_FILE="$LIDAR_DIR/leo_flat_obstacle_world.sdf"
-LOG_DIR="$PROJECT_DIR/logs"
+LOG_DIR="$REPO_DIR/logs"
 
 mkdir -p "$LOG_DIR"
 
