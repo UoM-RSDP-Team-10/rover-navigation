@@ -1,0 +1,90 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <world name="leo_flat_obstacle_world">
+    <physics name="default_physics" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+    <gravity>0 0 -9.81</gravity>
+    <scene>
+      <ambient>0.65 0.65 0.65 1</ambient>
+      <background>0.82 0.86 0.90 1</background>
+      <shadows>true</shadows>
+    </scene>
+    <light name="sun" type="directional">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 8 0 0 0</pose>
+      <diffuse>0.85 0.85 0.82 1</diffuse>
+      <specular>0.15 0.15 0.15 1</specular>
+      <direction>-0.35 0.2 -0.9</direction>
+    </light>
+
+    <!-- Gazebo Harmonic systems: include Sensors so the custom LiDAR continues to work. -->
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+
+    <!-- Flat floor; top face is z=0. Room is roughly 7.0 m by 6.0 m internally. -->
+    <model name="flat_floor">
+      <static>true</static>
+      <link name="floor_link">
+        <collision name="floor_collision">
+          <pose>0 0 -0.05 0 0 0</pose>
+          <geometry><box><size>8.2 7.2 0.1</size></box></geometry>
+        </collision>
+        <visual name="floor_visual">
+          <pose>0 0 -0.05 0 0 0</pose>
+          <geometry><box><size>8.2 7.2 0.1</size></box></geometry>
+          <material><ambient>0.72 0.72 0.72 1</ambient><diffuse>0.72 0.72 0.72 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Boundary walls are high enough for the horizontal LiDAR to detect. -->
+    <model name="north_wall"><static>true</static><pose>0 3.05 0.4 0 0 0</pose>
+      <link name="link"><collision name="collision"><geometry><box><size>7.2 0.1 0.8</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>7.2 0.1 0.8</size></box></geometry><material><ambient>0.84 0.84 0.84 1</ambient><diffuse>0.84 0.84 0.84 1</diffuse></material></visual></link>
+    </model>
+    <model name="south_wall"><static>true</static><pose>0 -3.05 0.4 0 0 0</pose>
+      <link name="link"><collision name="collision"><geometry><box><size>7.2 0.1 0.8</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>7.2 0.1 0.8</size></box></geometry><material><ambient>0.84 0.84 0.84 1</ambient><diffuse>0.84 0.84 0.84 1</diffuse></material></visual></link>
+    </model>
+    <model name="east_wall"><static>true</static><pose>3.55 0 0.4 0 0 0</pose>
+      <link name="link"><collision name="collision"><geometry><box><size>0.1 6.0 0.8</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.1 6.0 0.8</size></box></geometry><material><ambient>0.84 0.84 0.84 1</ambient><diffuse>0.84 0.84 0.84 1</diffuse></material></visual></link>
+    </model>
+    <model name="west_wall"><static>true</static><pose>-3.55 0 0.4 0 0 0</pose>
+      <link name="link"><collision name="collision"><geometry><box><size>0.1 6.0 0.8</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.1 6.0 0.8</size></box></geometry><material><ambient>0.84 0.84 0.84 1</ambient><diffuse>0.84 0.84 0.84 1</diffuse></material></visual></link>
+    </model>
+
+    <!-- Leave the spawn area around (0, 0) clear. Objects are fixed, with bases at z=0. -->
+    <model name="red_box"><static>true</static><pose>-1.45 1.25 0.30 0 0 0.20</pose>
+      <link name="link"><collision name="collision"><geometry><box><size>0.55 0.45 0.60</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.55 0.45 0.60</size></box></geometry><material><ambient>0.80 0.25 0.18 1</ambient><diffuse>0.80 0.25 0.18 1</diffuse></material></visual></link>
+    </model>
+    <model name="blue_box"><static>true</static><pose>1.55 1.30 0.25 0 0 -0.25</pose>
+      <link name="link"><collision name="collision"><geometry><box><size>0.45 0.45 0.50</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.45 0.45 0.50</size></box></geometry><material><ambient>0.18 0.35 0.85 1</ambient><diffuse>0.18 0.35 0.85 1</diffuse></material></visual></link>
+    </model>
+    <model name="green_long_box"><static>true</static><pose>-2.25 -1.35 0.35 0 0 0.0</pose>
+      <link name="link"><collision name="collision"><geometry><box><size>0.65 0.35 0.70</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.65 0.35 0.70</size></box></geometry><material><ambient>0.20 0.65 0.30 1</ambient><diffuse>0.20 0.65 0.30 1</diffuse></material></visual></link>
+    </model>
+    <model name="yellow_cylinder"><static>true</static><pose>2.20 -1.40 0.30 0 0 0</pose>
+      <link name="link"><collision name="collision"><geometry><cylinder><radius>0.24</radius><length>0.60</length></cylinder></geometry></collision>
+        <visual name="visual"><geometry><cylinder><radius>0.24</radius><length>0.60</length></cylinder></geometry><material><ambient>0.85 0.65 0.12 1</ambient><diffuse>0.85 0.65 0.12 1</diffuse></material></visual></link>
+    </model>
+    <model name="purple_barrier"><static>true</static><pose>0.0 -1.75 0.25 0 0 0.35</pose>
+      <link name="link"><collision name="collision"><geometry><box><size>1.0 0.25 0.50</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>1.0 0.25 0.50</size></box></geometry><material><ambient>0.55 0.25 0.70 1</ambient><diffuse>0.55 0.25 0.70 1</diffuse></material></visual></link>
+    </model>
+    <model name="cyan_block"><static>true</static><pose>0.0 2.15 0.20 0 0 0</pose>
+      <link name="link"><collision name="collision"><geometry><box><size>0.35 0.35 0.40</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.35 0.35 0.40</size></box></geometry><material><ambient>0.12 0.70 0.72 1</ambient><diffuse>0.12 0.70 0.72 1</diffuse></material></visual></link>
+    </model>
+  </world>
+</sdf>
