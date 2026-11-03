@@ -18,7 +18,6 @@ set -u
 REPO_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 LEOSIM_WS="${LEOSIM_WS:-$REPO_DIR/../leosim_ws}"
 ROS2_WS="${ROS2_WS:-$REPO_DIR/ros2_ws}"
-GUI_WS="${GUI_WS:-$REPO_DIR/../ros2_ws}"
 LIDAR_DIR="$REPO_DIR/simulation"
 WORLD_FILE="$LIDAR_DIR/leo_flat_obstacle_world.sdf"
 LOG_DIR="$REPO_DIR/logs"
@@ -28,8 +27,7 @@ mkdir -p "$LOG_DIR"
 # Check that required files exist.
 for path in \
     "$LEOSIM_WS/install/setup.bash" \
-    "$ROS2_WS/install/setup.bash" \
-    "$GUI_WS/install/setup.bash"
+    "$ROS2_WS/install/setup.bash" 
 do
     if [[ ! -e "$path" ]]; then
         echo "ERROR: Required file not found:"
@@ -84,7 +82,7 @@ open_terminal() {
 SIM_ENV="source /opt/ros/jazzy/setup.bash && source \"$LEOSIM_WS/install/setup.bash\" && source \"$ROS2_WS/install/setup.bash\" && export ROS_DOMAIN_ID=11 && unset ROS_LOCALHOST_ONLY"
 
 # Environment for the GUI controller.
-GUI_ENV="source /opt/ros/jazzy/setup.bash && source \"$LEOSIM_WS/install/setup.bash\" && source \"$ROS2_WS/install/setup.bash\" && source \"$GUI_WS/install/setup.bash\" && export ROS_DOMAIN_ID=11 && unset ROS_LOCALHOST_ONLY"
+GUI_ENV="source /opt/ros/jazzy/setup.bash && source \"$LEOSIM_WS/install/setup.bash\" && source \"$ROS2_WS/install/setup.bash\" && export ROS_DOMAIN_ID=11 && unset ROS_LOCALHOST_ONLY"
 
 echo "Starting Leo Rover simulation environment..."
 echo "Simulation domain: 11"
