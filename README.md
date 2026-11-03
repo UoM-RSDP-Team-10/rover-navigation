@@ -27,7 +27,7 @@ TODO:
 - vsctool
 - rosdep
 
-##Installation
+## Installation
 
 Current version assumes you have all the right dependencies. Working on this.
 
@@ -42,18 +42,26 @@ This setup script: Downloads the required Leo repos using dependencies.repos
 Installs ROS dependencies using rosdep
 Colcon builds the workspace
 
-##Running the simulation
+## Running the simulation
 
 ### Step 1
 ### Option a Launch everything individually
 In 4 separate terminals (a,b,c,d), run `source scripts/sim_env.sh`
+
 In a run
+
 `ros2 launch leo_navigation_sim leo_gz_lidar.launch.py`
+
 In b run
+
 `rviz2`
+
 in c run
+
 `ros2 run gui_controller_leo gui_controller`
+
 in d run
+
 ```
 ros2 launch slam_toolbox online_async_launch.py \
     use_sim_time:=true \
@@ -74,13 +82,20 @@ TODO: CHANGE TO USE LAUNCH FILES
 
 ### Step 2
 In rviz set Fixed Frame to "map"
+
 Then Add the Robot Model and set the Description topic to "/robot_description"
+
 Then Add the LaserScan and set the topic to "/scan"
+
 Then Add the Map and set the topic to "/map". The update topic should then automatically change to "update_map". 
+
 Wait a few seconds for the map to appear, the topic doesn't update as frequently as you might expect
 
 ### Saving a map
 To save a generated SLAM map, run (in another properly sourced terminal `bash scripts/sim_env.sh`)
 run
+
 `ros2 run nav2_map_server map_saver_cli -f ~/leo_flat_obstacle_map`
+
 To produce an image and yaml file of the map
+
