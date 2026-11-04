@@ -17,6 +17,7 @@ install(
     urdf
     config
     worlds
+    maps
   DESTINATION share/${PROJECT_NAME}
 )
 

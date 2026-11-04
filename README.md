@@ -42,7 +42,7 @@ This setup script: Downloads the required Leo repos using dependencies.repos
 Installs ROS dependencies using rosdep
 Colcon builds the workspace
 
-## Running the simulation
+##Running basic mapping simulation
 
 ### Step 1
 ### Option a Launch everything individually
@@ -98,4 +98,35 @@ run
 `ros2 run nav2_map_server map_saver_cli -f ~/leo_flat_obstacle_map`
 
 To produce an image and yaml file of the map
+
+## Running Basic Autonomous Navigation in simulation
+For this you need 3 properly sourced terminals (a, b, c), as well as a pre-existing map of the environment.
+
+In (a) run
+
+`ros2 launch leo_navigation_sim leo_gz_lidar.launch.py`
+
+This will launch the gazebo simulation. Press play
+
+in (b) run
+`ros2 launch leo_navigation_sim navigation.launch.py`
+
+This will give a stream of messages referring to a non-existent frame transform. I will fix this but for now it can be ignored
+
+in (c) run
+
+`rviz2 --ros-args -p use_sim_time:=true`
+
+This launches rviz2. Set the fixed frame to map. Add the RobotModel and change the description topic to robotdescription from the dropdown menu as before.
+This will *not* cause the robot to appear properly. From the toolbar select 2D pose estimate. Click and hold on the centre of the robot and draw an arrow forward (left from your perspective) then release. This will set the pose of the robot in nav2 (I will fix this to happen automatically). The robot model
+should now appear (and the stream of messages in terminal (b) should stop),
+
+Add the LaserScan if you like
+Add a map and set the topic to /global_costmap/costmap
+Add a second map and set the topic to /local_costmap/costmap
+
+This will overlay 2 maps. Currently the algorithm used is Dijkstra with a potential function to increase the cost of moving towards the obstacles.
+*This is not a permanent decision it is just the default in nav2*
+To navigate the robot, click 2d goal pose in the tool bar, and draw an arrow in the desired location. The robot will then navigate to that position. You can watch the progress in rviz or in gazebo.
+
 

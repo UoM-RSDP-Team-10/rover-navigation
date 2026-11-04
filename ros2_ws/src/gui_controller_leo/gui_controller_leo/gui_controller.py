@@ -42,10 +42,10 @@ class GUIController(Node):
 		right.grid(row=1, column=2, padx=5, pady=5)
 		backward.grid(row=2, column=1, padx=5, pady=5)
 
-		forward.bind('<ButtonPress-1>', lambda event: self.set_velocity(0.2, 0.0))
-		backward.bind('<ButtonPress-1>', lambda event: self.set_velocity(-0.2, 0.0))
-		left.bind('<ButtonPress-1>', lambda event: self.set_velocity(0.0, 0.6))
-		right.bind('<ButtonPress-1>', lambda event: self.set_velocity(0.0,- 0.6))
+		forward.bind('<ButtonPress-1>', lambda event: self.set_velocity(1.0, 0.0))
+		backward.bind('<ButtonPress-1>', lambda event: self.set_velocity(-1.0, 0.0))
+		left.bind('<ButtonPress-1>', lambda event: self.set_velocity(0.0, 1.0))
+		right.bind('<ButtonPress-1>', lambda event: self.set_velocity(0.0, -1.0))
 		#Releasing the mouse stops the rover
 		self.root.bind('<ButtonRelease-1>', lambda event: self.stop())
 
