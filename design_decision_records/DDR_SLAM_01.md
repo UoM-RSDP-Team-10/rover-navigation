@@ -122,13 +122,13 @@ The evaluation was done via a Pugh matrix, where scores were assigned to each op
 | Total                     |           | 106 | 87 | 73 | 93 |
 
 ## 6. Conclusion
-As a result of this analysis, 2D LiDAR SLAM will be the method taken forward. At this stage it is deemed that the additional visual SLAM does not provide any advantages over LiDAR SLAM, and incorporating the two does not provide additional benefit to warrant the increased complexity of the system.
+As a result of this analysis, 2D LiDAR SLAM will be the method taken forward. At this stage it is deemed that the visual SLAM does not provide any clear cut advantages over LiDAR SLAM, and incorporating the two does not provide additional benefit to warrant the increased complexity of the system.
 
 ## 7. Review considerations
 This decision is subject to review if the following conditions occur: 
 - LiDAR only SLAM proves to be insufficient to map the environment
 - LiDAR only SLAM gives insufficient localisation for downstream tasks such as navigation
-- "D occupancy mapping proves to be insufficient
+- If occupancy mapping proves to be insufficient
 - There is a clear and demonstrable improvement when incorporating visual information into the SLAM
 
 ## 8. References
