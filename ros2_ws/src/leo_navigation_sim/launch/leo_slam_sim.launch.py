@@ -23,8 +23,10 @@ def generate_launch_description():
 	leo_sim_share = Path(get_package_share_directory("leo_navigation_sim"))
 	slam_share = Path(get_package_share_directory("slam_toolbox"))
 
-	#config files
+	#launch files
 	gazebo_launch_file = (leo_sim_share / "launch" / "leo_gz_lidar.launch.py")
+
+	#config files
 	slam_params_file = (leo_sim_share / "config" / "slam_params.yaml")
 
 	#launch args

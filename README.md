@@ -24,7 +24,7 @@ TODO:
 - ROS2 Jazzy
 - Gazebo
 - git
-- vsctool
+- vcstool
 - rosdep
 
 ## Installation
@@ -44,10 +44,13 @@ This setup script: Downloads the required Leo repos using dependencies.repos
 Installs ROS dependencies using rosdep
 Colcon builds the workspace
 
+### The setup script only need to be run once!!
+
 ## Running basic mapping simulation
+To run the basic mapping simulation with human-operator navigation, you need 4 terminals. One to run gazebo, one to run Rviz2, one to run the controller gui, and one to run SLAM toolbox. This is implemented as a launch file
 
 ### Step 1 - Launch with a Launch file
-`bash ./scripts/sim_env.sh`
+`./scripts/sim_env.sh`
 
 `ros2 launch leo_navigation_sim leo_slam_sim.launch.py use_sim_time:=true`
 
@@ -73,33 +76,39 @@ run
 To produce an image and yaml file of the map
 
 ## Running Basic Autonomous Navigation in simulation
-For this you need 3 properly sourced terminals (a, b, c), as well as a pre-existing map of the environment.
+To run autonomus navigation *within a provided map*, you need 3 terminals. One to run gazebo, one to run Rviz2, and one the run nav2. This is implemented as a launch file
 
-In (a) run
+### Step 1 - Launch with a launch file
+`./scripts/sim_env.sh`
 
-`ros2 launch leo_navigation_sim leo_gz_lidar.launch.py`
-
-This will launch the gazebo simulation. Press play
-
-in (b) run
-`ros2 launch leo_navigation_sim navigation.launch.py`
-
-This will give a stream of messages referring to a non-existent frame transform. This can be ignored
-
-in (c) run
-
-`rviz2 --ros-args -p use_sim_time:=true`
+`ros2 launch leo_navigation_sim leo_slam_sim.launch.py`
 
 This launches rviz2. Set the fixed frame to map. Add the RobotModel and change the description topic to robotdescription from the dropdown menu as before.
-This will *not* cause the robot to appear properly. From the toolbar select 2D pose estimate. Click and hold on the centre of the robot and draw an arrow forward (left from your perspective) then release. This will set the pose of the robot in nav2 (I will fix this to happen automatically). The robot model
-should now appear (and the stream of messages in terminal (b) should stop),
+This will *not* cause the robot to appear properly. 
+
+From the toolbar select 2D pose estimate. 
+
+Click and hold on the centre of the robot and draw an arrow forward (left from your perspective) then release. 
+
+This will set the pose of the robot in nav2 (I will fix this to happen automatically). The robot model should now appear (and the stream of messages in terminal (b) should stop),
 
 Add the LaserScan if you like
+
 Add a map and set the topic to /global_costmap/costmap
+
 Add a second map and set the topic to /local_costmap/costmap
 
 This will overlay 2 maps. Currently the algorithm used is Dijkstra with a potential function to increase the cost of moving towards the obstacles.
+
 *This is not a permanent decision it is just the default in nav2*
+
 To navigate the robot, click 2d goal pose in the tool bar, and draw an arrow in the desired location. The robot will then navigate to that position. You can watch the progress in rviz or in gazebo.
+
+## Issues on your machine?
+Hopefully I (and GPT) have been clever enough to make all this code portable. Inevitably this won't be true. Ping me a message when you get dependency issues, even if you figure out how to solve them, and I'll sort it out here so it can happen automagically.
+
+## Videos of the code:
+Videos of the code working (in case any of this wasn't clear!) can be found on the OneDrive in the SLAM folder. Here's a way too long link:
+https://livemanchesterac-my.sharepoint.com/:f:/r/personal/george_chamberlain_postgrad_manchester_ac_uk/Documents/RSDPGroup10/SLAM/Videos?d=w6544239283de48da86871a5c8ccaa68a&csf=1&web=1&e=W8OAs6
 
 
