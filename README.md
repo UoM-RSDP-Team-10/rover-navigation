@@ -57,15 +57,7 @@ To run the basic mapping simulation with human-operator navigation, you need 4 t
 
 
 ### Step 2 - Set up Rviz
-In rviz set Fixed Frame to "map"
-
-Then Add the Robot Model and set the Description topic to "/robot_description"
-
-Then Add the LaserScan and set the topic to "/scan"
-
-Then Add the Map and set the topic to "/map". The update topic should then automatically change to "update_map". 
-
-Wait a few seconds for the map to appear, the topic doesn't update as frequently as you might expect
+Rviz should set up automatically
 
 ### Step 3 - Saving a map
 To save a generated SLAM map, run (in another properly sourced terminal `bash scripts/sim_env.sh`)
@@ -83,24 +75,13 @@ To run autonomus navigation *within a provided map*, you need 3 terminals. One t
 
 `ros2 launch leo_navigation_sim leo_slam_sim.launch.py`
 
-This launches rviz2. Set the fixed frame to map. Add the RobotModel and change the description topic to robotdescription from the dropdown menu as before.
-This will *not* cause the robot to appear properly. 
+Rviz should set up (almost) automatically. Do the following:
 
 From the toolbar select 2D pose estimate. 
 
 Click and hold on the centre of the robot and draw an arrow forward (left from your perspective) then release. 
 
 This will set the pose of the robot in nav2 (I will fix this to happen automatically). The robot model should now appear (and the stream of messages in terminal (b) should stop),
-
-Add the LaserScan if you like
-
-Add a map and set the topic to /global_costmap/costmap
-
-Add a second map and set the topic to /local_costmap/costmap
-
-This will overlay 2 maps. Currently the algorithm used is Dijkstra with a potential function to increase the cost of moving towards the obstacles.
-
-*This is not a permanent decision it is just the default in nav2*
 
 To navigate the robot, click 2d goal pose in the tool bar, and draw an arrow in the desired location. The robot will then navigate to that position. You can watch the progress in rviz or in gazebo.
 
@@ -112,7 +93,7 @@ To navigate the robot, click 2d goal pose in the tool bar, and draw an arrow in 
 
 This launches Gazebo. Press play.
 
-Then after an 8 second wait (to allow everything to launch properly #TODO: This needs a permanent solution) launches rviz2, slam_toolbox, and nav2. You will see a map generated, as well as the local and global costmap. The rover can then navigate through the environment autonomously. Click "2D Goal pose" in RViz, then click a position on the map somewhere and drag for a direction. The rover will automously navigate.
+Then after an 5 second wait (to allow everything to launch properly #TODO: This needs a permanent solution) launches rviz2, slam_toolbox, and nav2. You will see a map generated, as well as the local and global costmap. The rover can then navigate through the environment autonomously. Click "2D Goal pose" in RViz, then click a position on the map somewhere and drag for a direction. The rover will automously navigate.
 
 ## Exploration
 

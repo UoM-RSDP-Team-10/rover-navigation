@@ -8,6 +8,8 @@ Starts:
 - SLAM toolbox
 """
 
+import os
+
 from launch import LaunchDescription
 
 from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription, TimerAction, LogInfo
@@ -54,6 +56,7 @@ def generate_launch_description():
 				"use_sim_time": use_sim_time,
 			}
 		],
+		arguments=["-d", os.path.join(leo_sim_share, "config", "leo_slam_sim.rviz")]
 	)
 
 	#Controller GUI
