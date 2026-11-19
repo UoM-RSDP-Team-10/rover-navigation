@@ -104,6 +104,20 @@ This will overlay 2 maps. Currently the algorithm used is Dijkstra with a potent
 
 To navigate the robot, click 2d goal pose in the tool bar, and draw an arrow in the desired location. The robot will then navigate to that position. You can watch the progress in rviz or in gazebo.
 
+## Running Autonomous Navigation and SLAM simulataneously
+
+`./scripts/sim_env.sh`
+
+`ros2 launch leo_navigation_sim leo_nav_slam_sim.launch.py`
+
+This launches Gazebo. Press play.
+
+Then after an 8 second wait (to allow everything to launch properly #TODO: This needs a permanent solution) launches rviz2, slam_toolbox, and nav2. You will see a map generated, as well as the local and global costmap. The rover can then navigate through the environment autonomously. Click "2D Goal pose" in RViz, then click a position on the map somewhere and drag for a direction. The rover will automously navigate.
+
+## Exploration
+
+TODO
+
 ## Issues on your machine?
 Hopefully I (and GPT) have been clever enough to make all this code portable. Inevitably this won't be true. Ping me a message when you get dependency issues, even if you figure out how to solve them, and I'll sort it out here so it can happen automagically.
 
