@@ -18,6 +18,7 @@ install(
     config
     worlds
     maps
+    meshes
   DESTINATION share/${PROJECT_NAME}
 )
 

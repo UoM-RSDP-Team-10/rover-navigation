@@ -1,15 +1,17 @@
-# DDR-SLAM-01 - Selection of SLAM Architecture
+# DDR-SLAM-01 - Selection of SLAM Sensor Fusion
 
 | Property               | Value                          |
 |------------------------|--------------------------------|
 | Decision ID            | DDR-SLAM-01                    |
-| Decision Title         | Selection of SLAM Architecture |
+| Decision Title         | Selection of SLAM Sensor Fusion|
 | Proposal Date          | 10/11/26                       |
 | Status                 | Pending                        |
 | Date Accepted/Rejected | Pending                        |
 | Accepted/Rejected by   | Pending                        |
 
 ## 1. Summary
+
+SLAM Stands for Simultaneous Localisation And Mapping. It refers to the task of generating a representation of the environment the robot resides in while simultaneously estimating the robot's position within that map. This is done with a combination of external sensors such as LiDAR and Cameras, and internal sensors such as wheel odometry and IMU data. Which sensors (especially external sensors) has a large impact on the capability of the SLAM, the computation required, and the resulting map. This DDR goes over the key options available to this project and aims to choose the most appropriate.
 
 Given the hardware provided for this project, there are 4 options for SLAM that have been identified:
 - A: 2D LiDAR SLAM using the RPLIDAR provided

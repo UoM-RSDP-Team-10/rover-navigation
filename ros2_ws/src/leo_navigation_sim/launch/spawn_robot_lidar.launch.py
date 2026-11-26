@@ -39,7 +39,7 @@ def spawn_robot(context: LaunchContext, namespace: LaunchConfiguration):
         os.path.join(
 		pkg_navigation_sim,
 		"urdf",
-            	"leo_sim_lidar.urdf.xacro",
+            	"leo_sim_payload_combined.urdf.xacro",
         ),
         mappings={"robot_ns": robot_ns},
     )

@@ -52,21 +52,23 @@ def generate_launch_description():
 		str(pkg_navigation_sim) + "/launch/leo_gz_lidar.launch.py"
 		),
 	)
-
+	#launch SLAM toolbox
 	slam_toolbox = IncludeLaunchDescription(
-    PythonLaunchDescriptionSource(
-        os.path.join(
-            pkg_slam_toolbox,
-            "launch",
-            "online_async_launch.py"
-        )
-    ),
-    launch_arguments={
-        "use_sim_time": use_sim_time,
-        "slam_params_file": slam_params,
-        "autostart": "true",
-        "use_lifecycle_manager": "false",
-    }.items()
+
+		PythonLaunchDescriptionSource(
+			os.path.join(
+				pkg_slam_toolbox,
+				"launch",
+				"online_async_launch.py"
+			)
+		),
+
+		launch_arguments={
+			"use_sim_time": use_sim_time,
+			"slam_params_file": slam_params,
+			"autostart": "true",
+			"use_lifecycle_manager": "false",
+		}.items()
 	)
 
 	#launch NAV2
