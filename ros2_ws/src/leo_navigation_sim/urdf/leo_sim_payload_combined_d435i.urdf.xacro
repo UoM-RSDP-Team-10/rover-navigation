@@ -1,0 +1,256 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<robot xmlns:xacro="http://ros.org/wiki/xacro" name="leo_sim">
+  <xacro:arg name="fixed" default="false"/>
+  <xacro:arg name="robot_ns" default=""/>
+  <xacro:arg name="mecanum_wheels" default="false"/>
+  <!-- Set these above zero later to introduce Gaussian image noise. -->
+  <xacro:arg name="d435i_rgb_noise_stddev" default="0.0"/>
+  <xacro:arg name="d435i_depth_noise_stddev" default="0.0"/>
+  <xacro:include filename="$(find leo_description)/urdf/macros.xacro"/>
+  <xacro:leo_sim robot_ns="$(arg robot_ns)" fixed="$(arg fixed)" mecanum_wheels="$(arg mecanum_wheels)"/>
+  <!-- ======================================== -->
+  <!-- RPLIDAR A2M12                            -->
+  <!-- ======================================== -->
+  <!-- Correct coordinate frame -->
+  <!-- ======================================== -->
+  <!-- ATTACH LIDAR TO ROVER                    -->
+  <!-- ======================================== -->
+  <!-- ======================================== -->
+  <!-- GAZEBO LIDAR SENSOR                       -->
+  <!-- ======================================== -->
+  <gazebo reference="lidar_link">
+    <sensor name="lidar_sensor" type="gpu_lidar">
+      <pose>0 0 0 1.5707 0 0</pose>
+      <topic>/scan</topic>
+      <gz_frame_id>laser</gz_frame_id>
+      <update_rate>10</update_rate>
+      <always_on>true</always_on>
+      <visualize>true</visualize>
+      <ray>
+        <scan>
+          <horizontal>
+            <!-- A2M12: 1600 samples per revolution -->
+            <samples>1600</samples>
+            <resolution>1</resolution>
+            <min_angle>-3.14159</min_angle>
+            <max_angle>3.14159</max_angle>
+          </horizontal>
+        </scan>
+        <range>
+          <!-- A2M12 measurement range -->
+          <min>0.2</min>
+          <max>12.0</max>
+          <resolution>0.01</resolution>
+        </range>
+      </ray>
+    </sensor>
+  </gazebo>
+  <!-- ======================================== -->
+  <!-- INTEL REALSENSE D435i CAMERA SENSORS      -->
+  <!-- ======================================== -->
+  <!--
+    The SolidWorks camera link is the physical housing. Its existing mounting
+    joint is intentionally unchanged. The camera link origin is used as an
+    approximate front-face sensor origin for now; refine sensor <pose> values
+    when the lens positions are measured.
+
+    Gazebo camera sensor axes follow the link's +X-forward convention. The ROS
+    optical frames below convert this to REP-103 optical axes (+Z forward,
+    +X right, +Y down).
+  -->
+  <gazebo reference="camera">
+    <!-- D435i RGB stream: 1920 x 1080 at 30 Hz, 69.4 deg horizontal FOV. -->
+    <sensor name="d435i_rgb" type="camera">
+      <pose>0 0 0 -1.5707 -1.5707 0</pose>
+      <always_on>true</always_on>
+      <update_rate>30</update_rate>
+      <visualize>true</visualize>
+      <topic>/d435i/image_raw</topic>
+      <gz_frame_id>camera_color_optical_frame</gz_frame_id>
+      <camera>
+        <horizontal_fov>1.211185</horizontal_fov>
+        <image>
+          <width>1920</width>
+          <height>1080</height>
+          <format>R8G8B8</format>
+        </image>
+        <clip>
+          <near>0.1</near>
+          <far>100.0</far>
+        </clip>
+        <!-- Gaussian image noise is disabled by default; tune via the Xacro arg. -->
+        <noise>
+          <type>gaussian</type>
+          <mean>0.0</mean>
+          <stddev>$(arg d435i_rgb_noise_stddev)</stddev>
+        </noise>
+        <camera_info_topic>/d435i/camera_info</camera_info_topic>
+      </camera>
+    </sensor>
+
+    <!-- D435i stereo depth stream: 1280 x 720 at 30 Hz, 87 deg horizontal FOV. -->
+    <sensor name="d435i_depth" type="depth_camera">
+      <pose>0 0 0 -1.5707 -1.5707 0</pose>
+      <always_on>true</always_on>
+      <update_rate>30</update_rate>
+      <visualize>true</visualize>
+      <topic>/d435i/depth/image_raw</topic>
+      <gz_frame_id>camera_depth_optical_frame</gz_frame_id>
+      <camera>
+        <horizontal_fov>1.518436</horizontal_fov>
+        <image>
+          <width>1280</width>
+          <height>720</height>
+          <format>R_FLOAT32</format>
+        </image>
+        <clip>
+          <near>0.105</near>
+          <far>10.0</far>
+        </clip>
+        <!-- This is synthetic rendered depth, not stereo-matching simulation. -->
+        <!-- Gaussian image noise is disabled by default; tune via the Xacro arg. -->
+        <noise>
+          <type>gaussian</type>
+          <mean>0.0</mean>
+          <stddev>$(arg d435i_depth_noise_stddev)</stddev>
+        </noise>
+        <camera_info_topic>/d435i/depth/camera_info</camera_info_topic>
+      </camera>
+    </sensor>
+  </gazebo>
+
+  <!-- SolidWorks payload components: meshes expected in leo_navigation_sim/meshes/assembly_prototype/. SolidWorks base_link omitted because leo_sim supplies the rover base_link. LiDAR CAD mount transform is relative to front_plate.-->
+  <link name="front_plate">
+    <inertial>
+      <origin xyz="0.053998560149001 0.0531712969181128 -0.0103660678277681" rpy="0 0 0"/>
+      <mass value="0.300211728857561"/>
+      <inertia ixx="0.000255873477353782" ixy="-5.41160395017561E-10" ixz="-2.13146772023095E-10" iyy="0.000377493371491917" iyz="-1.03444549782527E-06" izz="0.00061346226123946"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://leo_navigation_sim/meshes/assembly_prototype/front_plate.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.894117647058823 0.894117647058823 0.894117647058823 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://leo_navigation_sim/meshes/assembly_prototype/front_plate.STL"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="camera">
+    <inertial>
+      <origin xyz="1.13948493065351E-05 -0.000135981317895495 0.0115559999945989" rpy="0 0 0"/>
+      <mass value="0.10791095216485"/>
+      <inertia ixx="7.71021772212573E-06" ixy="-2.61940385254297E-10" ixz="-1.79312930811012E-08" iyy="7.02570457158706E-05" iyz="4.92244515362203E-08" izz="7.12554728005458E-05"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://leo_navigation_sim/meshes/assembly_prototype/camera.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.866666666666667 0.909803921568627 1 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://leo_navigation_sim/meshes/assembly_prototype/camera.STL"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="arm">
+    <inertial>
+      <origin xyz="0.0397433881889707 -0.00377112087934382 -0.268407171021679" rpy="0 0 0"/>
+      <mass value="4.62287167727146"/>
+      <inertia ixx="0.147089924193975" ixy="0.00177835625457923" ixz="0.0130702592818865" iyy="0.131461678774359" iyz="-5.17295202212602E-06" izz="0.14873262044777"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://leo_navigation_sim/meshes/assembly_prototype/arm.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.894117647058823 0.894117647058823 0.894117647058823 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://leo_navigation_sim/meshes/assembly_prototype/arm.STL"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="lidar_link">
+    <inertial>
+      <origin xyz="-1.68639491218724E-05 0.00999857182076203 -0.000565259979207942" rpy="0 0 0"/>
+      <mass value="0.165382847444673"/>
+      <inertia ixx="7.51891529441991E-05" ixy="2.88314746313936E-08" ixz="4.83601286758112E-08" iyy="0.00010994637923249" iyz="2.18507688491494E-06" izz="7.88658059973056E-05"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://leo_navigation_sim/meshes/assembly_prototype/lidar.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.894117647058823 0.894117647058823 0.894117647058823 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://leo_navigation_sim/meshes/assembly_prototype/lidar.STL"/>
+      </geometry>
+    </collision>
+  </link>
+  <!-- Rotate the complete SolidWorks payload +90 deg about rover base_link.
+       This corrects the observed 90 deg clockwise orientation offset.
+       The translation is rotated as well, so the complete assembly keeps
+       the same physical relationship to the rover after the frame correction. -->
+  <joint name="front_plate_mount_joint" type="fixed">
+    <origin xyz="0.1098910153841622 -0.053999999999999 0.07"
+            rpy="0 0 1.5707963267949"/>
+    <parent link="base_link"/>
+    <child link="front_plate"/>
+  </joint>
+  <joint name="camera_mount_joint" type="fixed">
+    <origin xyz="0.0538001429901594 -0.00785236816154336 0.012074072822322" rpy="1.83259571459405 0 0"/>
+    <parent link="front_plate"/>
+    <child link="camera"/>
+  </joint>
+  <joint name="lidar_mount_joint" type="fixed">
+    <origin xyz="0.0539981849429436 0.058619359390037 -0.0327999999999996" rpy="-1.5707963267949 0 -3.14159265358979"/>
+    <parent link="front_plate"/>
+    <child link="lidar_link"/>
+  </joint>
+  <joint name="arm_mount_joint" type="fixed">
+    <origin xyz="0.0539981849443726 0.0586193132407913 0.146922658503075" rpy="0 0 1.5707963267949"/>
+    <parent link="front_plate"/>
+    <child link="arm"/>
+  </joint>
+  <link name="laser"/>
+  <joint name="laser_frame_joint" type="fixed">
+    <parent link="lidar_link"/>
+    <child link="laser"/>
+    <origin xyz="0 0 0" rpy="1.5707 0 0"/>
+  </joint>
+  <!-- ROS optical frames: X right, Y down, Z forward. -->
+  <link name="camera_color_optical_frame"/>
+  <joint name="camera_color_optical_joint" type="fixed">
+    <parent link="camera"/>
+    <child link="camera_color_optical_frame"/>
+    <origin xyz="0 0 0" rpy="0 0 3.1415"/>
+  </joint>
+
+  <link name="camera_depth_optical_frame"/>
+  <joint name="camera_depth_optical_joint" type="fixed">
+    <parent link="camera"/>
+    <child link="camera_depth_optical_frame"/>
+    <origin xyz="0 0 0" rpy="0 0 3.141592653589793"/>
+  </joint>
+</robot>

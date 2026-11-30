@@ -39,7 +39,7 @@ def spawn_robot(context: LaunchContext, namespace: LaunchConfiguration):
         os.path.join(
 		pkg_navigation_sim,
 		"urdf",
-            	"leo_sim_payload_combined.urdf.xacro",
+            	"leo_sim_payload_combined_d435i.urdf.xacro",
         ),
         mappings={"robot_ns": robot_ns},
     )
@@ -92,6 +92,8 @@ def spawn_robot(context: LaunchContext, namespace: LaunchConfiguration):
             robot_ns + "/imu/data_raw@sensor_msgs/msg/Imu[gz.msgs.IMU",
             robot_ns
             + "/camera/camera_info@sensor_msgs/msg/CameraInfo[gz.msgs.CameraInfo",
+            "/d435i/camera_info@sensor_msgs/msg/CameraInfo[gz.msgs.CameraInfo",
+            "/d435i/depth/camera_info@sensor_msgs/msg/CameraInfo[gz.msgs.CameraInfo",           
             robot_ns + "/joint_states@sensor_msgs/msg/JointState[gz.msgs.Model",
 		"/scan@sensor_msgs/msg/LaserScan[gz.msgs.LaserScan",
         ],
@@ -111,11 +113,27 @@ def spawn_robot(context: LaunchContext, namespace: LaunchConfiguration):
         arguments=[robot_ns + "/camera/image_raw"],
         output="screen",
     )
+    d435i_rgb_bridge = Node(
+    package="ros_gz_image",
+    executable="image_bridge",
+    name=node_name_prefix + "d435i_rgb_bridge",
+    arguments=["/d435i/image_raw"],
+    output="screen",
+    )
+    d435i_depth_bridge = Node(
+    package="ros_gz_image",
+    executable="image_bridge",
+    name=node_name_prefix + "d435i_depth_bridge",
+    arguments=["/d435i/depth/image_raw"],
+    output="screen",
+    )   
     return [
         robot_state_publisher,
         leo_rover,
         topic_bridge,
         image_bridge,
+        d435i_rgb_bridge,
+        d435i_depth_bridge,
     ]
 
 
