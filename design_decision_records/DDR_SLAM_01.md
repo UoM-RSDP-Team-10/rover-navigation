@@ -109,7 +109,7 @@ The following criteria and weightings were chosen for evaluation. The weighting 
 - Feedback capability (4)
 - Computational efficiency (4)
 - ROS2 integration (3)
-- Implementation complecity (2)
+- Implementation complexity (2)
 
 The evaluation was done via a Pugh matrix, where scores were assigned to each option for each criteria. The results are given below:
 
